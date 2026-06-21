@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Menu, Scissors, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 import { LocaleSwitcher } from "./LocaleSwitcher";
@@ -20,8 +21,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <Scissors size={22} className="text-accent" />
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <Image
+            src="/logo.png"
+            alt={t("brand")}
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 rounded-full object-cover ring-1 ring-accent/30"
+          />
           <span className="font-display text-lg font-semibold tracking-wide">{t("brand")}</span>
         </Link>
 
