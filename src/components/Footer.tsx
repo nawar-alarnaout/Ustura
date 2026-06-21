@@ -1,4 +1,4 @@
-import { Scissors } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 export function Footer() {
@@ -9,7 +9,13 @@ export function Footer() {
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:px-6">
         <div className="font-display flex items-center gap-2 font-semibold text-foreground">
-          <Scissors size={18} className="text-accent" />
+          <Image
+            src="/logo.png"
+            alt="Ustura"
+            width={28}
+            height={28}
+            className="h-7 w-7 rounded-full object-cover ring-1 ring-accent/30"
+          />
           Ustura
         </div>
         <p>{t("tagline")}</p>
