@@ -1,0 +1,179 @@
+// Ustura - Prisma schema (Supabase Postgres)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  barber
+  customer
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  completed
+  cancelled
+  noshow
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  role      UserRole
+  name      String
+  phone     String?
+  createdAt DateTime  @default(now())
+
+  barberProfile BarberProfile?
+  favorites     Favorite[]
+}
+
+model BarberProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fullName     String
+  profilePhoto String?
+  coverPhoto   String?
+  bio          String?  @db.VarChar(300)
+
+  city     String
+  district String
+  address  String?
+
+  phone    String?
+  whatsapp String?
+
+  isHomeBased Boolean  @default(false)
+  tags        String[]
+
+  // Per-weekday open/close times, e.g. { "mon": { "open": "09:00", "close": "18:00", "closed": false }, ... }
+  workingHours Json
+
+  bufferTime Int     @default(10)
+  isPaused   Boolean @default(false)
+
+  shareSlug String @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  services       Service[]
+  availability    Availability[]
+  bookings       Booking[]
+  reviews        Review[]
+  customerNotes  CustomerNote[]
+  favoritedBy    Favorite[]
+
+  @@index([city, district])
+}
+
+model Service {
+  id       String @id @default(cuid())
+  barberId String
+  barber   BarberProfile @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  name            String
+  price           Decimal @db.Decimal(10, 2)
+  durationMinutes Int
+  description     String? @db.VarChar(100)
+
+  createdAt DateTime @default(now())
+
+  bookings Booking[]
+
+  @@index([barberId])
+}
+
+model Availability {
+  id       String @id @default(cuid())
+  barberId String
+  barber   BarberProfile @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  date      DateTime @db.Date
+  startTime String // "HH:mm"
+  endTime   String // "HH:mm"
+  isBooked  Boolean  @default(false)
+
+  booking Booking?
+
+  @@index([barberId, date])
+}
+
+model Booking {
+  id       String @id @default(cuid())
+  barberId String
+  barber   BarberProfile @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+
+  slotId String       @unique
+  slot   Availability @relation(fields: [slotId], references: [id])
+
+  customerName  String
+  customerPhone String
+  customerNote  String?
+
+  status BookingStatus @default(pending)
+
+  createdAt DateTime @default(now())
+
+  review Review?
+
+  @@index([barberId, status])
+}
+
+model Review {
+  id        String @id @default(cuid())
+  bookingId String @unique
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  barberId String
+  barber   BarberProfile @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  rating            Int
+  skillRating       Int
+  cleanlinessRating Int
+  punctualityRating Int
+  priceRating       Int
+  comment           String?
+
+  createdAt DateTime @default(now())
+
+  @@index([barberId])
+}
+
+model CustomerNote {
+  id       String @id @default(cuid())
+  barberId String
+  barber   BarberProfile @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  customerPhone String
+  note          String
+
+  updatedAt DateTime @updatedAt
+
+  @@unique([barberId, customerPhone])
+}
+
+model Favorite {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  barberId String
+  barber   BarberProfile @relation(fields: [barberId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, barberId])
+}

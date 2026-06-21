@@ -1,26 +1,77 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Ustura — dark luxury barbershop palette: warm parchment by day, charcoal & brass after hours. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f0e3;
+  --foreground: #241a12;
+  --surface: #fffaf0;
+  --surface-foreground: #241a12;
+  --accent: #93681f;
+  --accent-foreground: #fffaf0;
+  --border: rgba(36, 26, 18, 0.14);
+  --muted: rgba(36, 26, 18, 0.62);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Hero "Ken Burns" motion — registers the `animate-ken-burns` utility (Tailwind v4). */
+@theme {
+  --animate-ken-burns: ken-burns 24s ease-in-out infinite alternate;
+}
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
   }
+  to {
+    transform: scale(1.12) translate3d(-2%, -1.5%, 0);
+  }
+}
+
+.dark {
+  --background: #0c0a08;
+  --foreground: #f1e7d4;
+  --surface: #17130f;
+  --surface-foreground: #f1e7d4;
+  --accent: #cda356;
+  --accent-foreground: #0c0a08;
+  --border: rgba(241, 231, 212, 0.12);
+  --muted: rgba(241, 231, 212, 0.6);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Smooth color transitions on theme toggle, scoped to avoid perf cost on every element. */
+body,
+header,
+footer,
+main,
+button,
+a {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
 }
