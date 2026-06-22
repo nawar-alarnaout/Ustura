@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { routing, getDirection, type Locale } from "@/i18n/routing";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ServiceWorkerRegistrar } from "@/components/ServiceWorkerRegistrar";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -39,8 +40,20 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    applicationName: "Ustura",
+    appleWebApp: {
+      capable: true,
+      statusBarStyle: "black-translucent",
+      title: "Ustura",
+    },
   };
 }
+
+// Drives the Android/PWA status-bar colour; matches the manifest theme_color.
+export const viewport: Viewport = {
+  themeColor: "#0c0a08",
+  colorScheme: "dark light",
+};
 
 // Ustura defaults to its dark "after-hours barbershop" theme; explicit 'light' opt-out wins.
 const THEME_INIT_SCRIPT = `
@@ -79,6 +92,7 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-full flex flex-col antialiased">
         <NextIntlClientProvider>
+          <ServiceWorkerRegistrar />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

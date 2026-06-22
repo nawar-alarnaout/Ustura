@@ -1,5 +1,9 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { getCurrentBarber } from "@/lib/auth";
+import { getBarberAvailabilitySlots } from "@/lib/data/dashboard";
+import { AvailabilityManager } from "@/components/dashboard/AvailabilityManager";
+import type { WorkingHours } from "@/lib/slots";
 
 export default async function DashboardAvailabilityPage({
   params,
@@ -9,12 +13,15 @@ export default async function DashboardAvailabilityPage({
   const { locale } = await params;
   setRequestLocale(locale as Locale);
 
-  const t = await getTranslations("Dashboard");
+  const barber = await getCurrentBarber();
+  if (!barber) return null;
+
+  const slots = await getBarberAvailabilitySlots(barber.id);
 
   return (
-    <div>
-      <h1 className="font-display text-2xl font-semibold tracking-tight">{t("availability")}</h1>
-      <p className="mt-2 text-muted">{t("comingSoon")}</p>
-    </div>
+    <AvailabilityManager
+      workingHours={barber.workingHours as unknown as WorkingHours}
+      slots={slots}
+    />
   );
 }

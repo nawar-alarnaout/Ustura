@@ -1,5 +1,8 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { getCurrentBarber } from "@/lib/auth";
+import { getBarberCustomers } from "@/lib/data/dashboard";
+import { CustomersManager } from "@/components/dashboard/CustomersManager";
 
 export default async function DashboardCustomersPage({
   params,
@@ -9,12 +12,10 @@ export default async function DashboardCustomersPage({
   const { locale } = await params;
   setRequestLocale(locale as Locale);
 
-  const t = await getTranslations("Dashboard");
+  const barber = await getCurrentBarber();
+  if (!barber) return null;
 
-  return (
-    <div>
-      <h1 className="font-display text-2xl font-semibold tracking-tight">{t("customers")}</h1>
-      <p className="mt-2 text-muted">{t("comingSoon")}</p>
-    </div>
-  );
+  const customers = await getBarberCustomers(barber.id);
+
+  return <CustomersManager customers={customers} />;
 }
