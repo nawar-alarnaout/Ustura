@@ -139,6 +139,27 @@ export const getBarberCardsByIds = cache(async function getBarberCardsByIds(
   return rankProfilesToCards(profiles);
 });
 
+export interface HomeStats {
+  barbers: number;
+  completedBookings: number;
+  avgRating: number;
+}
+
+/** Aggregate platform numbers shown in the homepage hero. */
+export const getHomeStats = cache(async function getHomeStats(): Promise<HomeStats> {
+  const [barbers, completedBookings, ratingAgg] = await Promise.all([
+    prisma.barberProfile.count({ where: { isPaused: false } }),
+    prisma.booking.count({ where: { status: "completed" } }),
+    prisma.review.aggregate({ _avg: { rating: true } }),
+  ]);
+
+  return {
+    barbers,
+    completedBookings,
+    avgRating: ratingAgg._avg.rating ?? 0,
+  };
+});
+
 export interface FilterOptions {
   cities: string[];
   districts: string[];

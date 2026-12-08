@@ -73,7 +73,16 @@
     "step2Title": "Zaman seçin",
     "step2Desc": "Bir hizmet seçin ve önümüzdeki 30 gün içinden uygun bir saat seçin.",
     "step3Title": "Gelin ve keyfini çıkarın",
-    "step3Desc": "Anında onay alın. Hesap veya ödeme gerekmez."
+    "step3Desc": "Anında onay alın. Hesap veya ödeme gerekmez.",
+    "popularSearches": "Popüler hizmetler",
+    "statsBarbers": "Ustura'daki berberler",
+    "statsBookings": "Tamamlanan randevular",
+    "statsRating": "Ortalama puan",
+    "ctaEyebrow": "Berberler için",
+    "ctaTitle": "Koltuğunuz mu var? Ustura ile doldurun",
+    "ctaDesc": "Ücretsiz profilinizi oluşturun, hizmetlerinizi listeleyin ve müşterileriniz boş saatlerinizi günün her saati rezerve etsin — takviminizin kontrolü sizde.",
+    "ctaPrimary": "Profilinizi oluşturun",
+    "ctaSecondary": "Giriş yap"
   },
   "Barbers": {
     "title": "Berberleri Keşfet",
@@ -169,7 +178,10 @@
   },
   "Footer": {
     "tagline": "En iyi yerel berberlerle bir sonraki saç kesiminizi planlayın.",
-    "rights": "Tüm hakları saklıdır."
+    "rights": "Tüm hakları saklıdır.",
+    "explore": "Keşfet",
+    "professionals": "Profesyoneller için",
+    "signup": "Profil oluştur"
   },
   "Login": {
     "title": "Berber girişi",

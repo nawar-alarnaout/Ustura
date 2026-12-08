@@ -73,7 +73,16 @@
     "step2Title": "Pick a time",
     "step2Desc": "Choose a service and select an open slot from the next 30 days.",
     "step3Title": "Show up & enjoy",
-    "step3Desc": "Get a confirmation instantly. No account or payment required."
+    "step3Desc": "Get a confirmation instantly. No account or payment required.",
+    "popularSearches": "Popular services",
+    "statsBarbers": "Barbers on Ustura",
+    "statsBookings": "Appointments completed",
+    "statsRating": "Average rating",
+    "ctaEyebrow": "For barbers",
+    "ctaTitle": "Own a chair? Fill it with Ustura",
+    "ctaDesc": "Create your free profile, list your services, and let clients book your open slots around the clock — you stay in control of your calendar.",
+    "ctaPrimary": "Create your profile",
+    "ctaSecondary": "Log in"
   },
   "Barbers": {
     "title": "Browse Barbers",
@@ -169,7 +178,10 @@
   },
   "Footer": {
     "tagline": "Book your next haircut with the best local barbers.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "explore": "Explore",
+    "professionals": "For professionals",
+    "signup": "Create a profile"
   },
   "Login": {
     "title": "Barber login",
